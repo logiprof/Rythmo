@@ -1,28 +1,38 @@
 name: Publier une version
 
-# Se déclenche quand un tag « vX.Y.Z » est poussé (voir bin/release.sh).
-# Construit rythmo.zip et crée la release GitHub : les sites WordPress la voient alors comme mise à jour.
+# Se déclenche quand une release est publiée sur GitHub (bouton « Draft a new release »)
+# ou quand un tag « vX.Y.Z » est poussé (bin/release.sh).
+# Construit rythmo.zip et l'attache à la release : les sites WordPress la voient alors comme mise à jour.
 on:
+  release:
+    types: [published]
   push:
     tags: ['v*']
 
 permissions:
   contents: write
 
+concurrency:
+  group: release-${{ github.event.release.tag_name || github.ref_name }}
+
 jobs:
   release:
     runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.release.tag_name || github.ref_name }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name || github.ref }}
 
       - name: Vérifier que la version correspond au tag
         run: |
-          TAG="${GITHUB_REF_NAME#v}"
+          V="${TAG#v}"
           HEADER=$(grep -m1 -E '^\s*\*\s*Version:' rythmo.php | sed -E 's/.*Version:[[:space:]]*//' | tr -d '[:space:]')
           CONST=$(grep -m1 "'RYTHMO_VERSION'" rythmo.php | sed -E "s/.*'RYTHMO_VERSION', '([^']+)'.*/\1/")
-          echo "tag=$TAG en-tête=$HEADER constante=$CONST"
-          if [ "$TAG" != "$HEADER" ] || [ "$TAG" != "$CONST" ]; then
-            echo "::error::La version de rythmo.php ($HEADER / $CONST) ne correspond pas au tag ($TAG)."
+          echo "tag=$V en-tête=$HEADER constante=$CONST"
+          if [ "$V" != "$HEADER" ] || [ "$V" != "$CONST" ]; then
+            echo "::error::La version de rythmo.php ($HEADER / $CONST) ne correspond pas au tag ($V)."
             exit 1
           fi
 
@@ -38,14 +48,19 @@ jobs:
 
       - name: Extraire les notes de version
         run: |
-          awk -v v="${GITHUB_REF_NAME#v}" '
+          awk -v v="${TAG#v}" '
             $0 ~ "^## " { if (found) exit; if (index($0, v)) { found=1; next } }
             found { print }
           ' CHANGELOG.md > notes.md
-          [ -s notes.md ] || echo "Version ${GITHUB_REF_NAME}" > notes.md
+          [ -s notes.md ] || echo "Version ${TAG}" > notes.md
           cat notes.md
 
-      - name: Créer la release
+      - name: Créer la release ou y joindre le zip
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" rythmo.zip --title "Rythmo ${GITHUB_REF_NAME}" --notes-file notes.md
+        run: |
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" rythmo.zip --clobber
+          else
+            gh release create "$TAG" rythmo.zip --title "Rythmo ${TAG}" --notes-file notes.md
+          fi

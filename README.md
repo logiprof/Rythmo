@@ -44,9 +44,11 @@ Le bouton **Vérifier maintenant** de Réglages › Rythmo force la vérificatio
 
 ### Publier une nouvelle version
 
-1. Ajoutez une section `## X.Y.Z` en haut de `CHANGELOG.md`.
-2. Lancez `bin/release.sh X.Y.Z` : le script met le numéro dans `rythmo.php`, crée le commit et le tag `vX.Y.Z`, et pousse sur GitHub.
-3. GitHub Actions construit `rythmo.zip` et publie la release. Les sites la reçoivent à leur prochaine vérification.
+1. Mettez le nouveau numéro (ex. `0.2.0`) dans `rythmo.php` (ligne `Version:` et constante `RYTHMO_VERSION`) et ajoutez une section `## 0.2.0` en haut de `CHANGELOG.md`.
+2. Publiez la release, au choix :
+   - sur GitHub : **Releases › Draft a new release**, tag `v0.2.0` (« Create new tag on publish »), puis **Publish release** ;
+   - ou en ligne de commande : `bin/release.sh 0.2.0` (commit, tag et envoi).
+3. GitHub Actions vérifie que le numéro correspond, construit `rythmo.zip` et l'attache à la release. Les sites la reçoivent à leur prochaine vérification.
 
 ## Développement
 
