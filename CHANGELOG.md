@@ -1,5 +1,9 @@
 # Versions de Rythmo
 
+## 0.2.0
+
+- Nouvelle page d'accueil pour les visiteurs : présentation de l'outil, fonctions, démarrage en 3 étapes, installation sur iPhone et Android, avertissement médical, et connexion ou inscription intégrée.
+
 ## 0.1.0
 
 Première version de test.

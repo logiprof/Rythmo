@@ -867,19 +867,85 @@
 
   /* ---------- Connexion / inscription ---------- */
 
+  const L_ICON = {
+    ring: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5" pathLength="100" stroke-dasharray="78 22" transform="rotate(-90 12 12)"/><path d="M12 12V8M12 12l3 2"/></svg>',
+    shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.4-7.5 9.5-4.3-1.1-7.5-4.9-7.5-9.5V6z"/><path d="M12 8v4.5M12 15.8v.2"/></svg>',
+    bell: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></svg>',
+    people: ICON.carers,
+    list: ICON.history,
+    lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>',
+  };
+
+  function landingHtml() {
+    const feat = (icon, title, text) => '<article class="l-feat"><span class="l-ico">' + icon + '</span><h3>' + title + '</h3><p>' + text + '</p></article>';
+    const demo = '<figure class="l-demo" aria-label="Exemple d\'écran : Paracétamol, prochaine prise possible à 14:15">' +
+      '<div class="card med" aria-hidden="true">' + ring(0.42, '#E0533D', '1 h 20') + '<div>' +
+      '<h3>Paracétamol <span class="muted" style="font-weight:400">500 mg</span></h3><p class="meta">Dernière prise : 08:15 (2 comprimés)</p>' +
+      '<p class="state wait">Prochaine prise possible à 14:15</p><div class="bar"><span style="width:50%"></span></div><p class="meta">4 / 8 comprimés sur 24 h</p></div>' +
+      '<div class="actions"><span class="btn grow">Pris</span></div></div><figcaption>Exemple : la carte d\'un médicament dans l\'appli.</figcaption></figure>';
+    return '<div class="landing">' +
+      '<header class="l-top"><div class="l-wrap spread"><img src="' + esc(C.logo) + '" alt="Rythmo" width="146" height="40"><a class="btn ghost small" href="#connexion" data-scroll="connexion">Se connecter</a></div></header>' +
+      '<main>' +
+      '<section class="l-hero"><div class="l-wrap l-hero-grid"><div class="l-intro">' +
+      '<p class="l-kicker">Suivi des prises de médicaments</p>' +
+      '<h1>Vos médicaments, à l\'heure. Et jamais trop.</h1>' +
+      '<p class="l-lead">Rythmo note chaque prise, vous dit quand la suivante est permise et vous prévient avant de dépasser la dose maximale de votre ordonnance. Un proche peut suivre votre journée si vous le souhaitez.</p>' +
+      '<ul class="l-badges"><li>' + ICON.check + 'Gratuit</li><li>' + ICON.check + 'Sans publicité</li><li>' + ICON.check + 'iPhone, Android et ordinateur</li></ul>' +
+      '</div>' +
+      '<div class="l-auth" id="connexion"><div class="card" id="auth-box"></div></div>' + demo + '</div></section>' +
+
+      '<section class="l-section" aria-labelledby="l-what"><div class="l-wrap"><h2 id="l-what">Ce que fait Rythmo</h2><div class="l-grid">' +
+      feat(L_ICON.ring, 'Le compte à rebours', 'Pour chaque médicament, l\'appli affiche le temps restant avant la prochaine prise autorisée, d\'après l\'intervalle de votre ordonnance.') +
+      feat(L_ICON.shield, 'La dose maximale surveillée', 'Le total est compté sur 24 heures glissantes. Avant une prise trop tôt ou de trop, un message vous demande de confirmer.') +
+      feat(L_ICON.bell, 'Des rappels à l\'heure', 'Une notification aux heures prévues, une relance après 30 minutes en cas d\'oubli, et un signal quand l\'intervalle est écoulé.') +
+      feat(L_ICON.people, 'Un proche à vos côtés', 'Invitez un parent ou un aidant : il voit votre journée et il est prévenu si une prise prévue n\'est pas notée après une heure.') +
+      feat(L_ICON.list, 'Un historique clair', 'Toutes les prises, jour par jour, à exporter ou imprimer pour votre médecin ou votre pharmacien.') +
+      feat(L_ICON.lock, 'Vos données vous appartiennent', 'Téléchargez-les ou supprimez votre compte à tout moment. Aucune publicité, aucun pistage.') +
+      '</div></div></section>' +
+
+      '<section class="l-section l-alt" aria-labelledby="l-how"><div class="l-wrap"><h2 id="l-how">Commencer en 3 étapes</h2><ol class="l-steps">' +
+      '<li><span class="l-num">1</span><h3>Créez votre compte</h3><p>Votre prénom et votre e-mail suffisent. Un lien vous permet de choisir votre mot de passe.</p></li>' +
+      '<li><span class="l-num">2</span><h3>Recopiez votre ordonnance</h3><p>Pour chaque médicament : l\'intervalle entre deux prises, le maximum par prise et sur 24 h, les heures prévues.</p></li>' +
+      '<li><span class="l-num">3</span><h3>Installez l\'appli</h3><p>Ajoutez Rythmo à l\'écran d\'accueil du téléphone, puis activez les rappels dans Réglages.</p></li>' +
+      '</ol></div></section>' +
+
+      '<section class="l-section" aria-labelledby="l-install"><div class="l-wrap"><h2 id="l-install">Installer Rythmo sur le téléphone</h2><div class="l-grid l-grid2">' +
+      '<article class="l-feat"><h3>iPhone et iPad</h3><ol class="l-list"><li>Ouvrez cette page dans <strong>Safari</strong>.</li><li>Touchez le bouton <strong>Partager</strong>, puis <strong>Sur l\'écran d\'accueil</strong>.</li><li>Ouvrez Rythmo depuis son icône et activez les rappels (iOS 16.4 ou plus).</li></ol></article>' +
+      '<article class="l-feat"><h3>Android</h3><ol class="l-list"><li>Ouvrez cette page dans <strong>Chrome</strong>.</li><li>Menu <strong>⋮</strong>, puis <strong>Installer l\'application</strong>.</li><li>Ouvrez Rythmo et activez les rappels dans Réglages.</li></ol></article>' +
+      '</div></div></section>' +
+
+      '<section class="l-section" aria-label="Avertissement"><div class="l-wrap"><div class="l-safety"><h2>Rythmo ne remplace pas votre médecin</h2>' +
+      '<p>L\'appli ne propose aucune dose : elle applique les règles que vous recopiez de votre ordonnance. En cas de doute, demandez à votre médecin ou à votre pharmacien.</p>' +
+      '<p><strong>Prise excessive ou malaise :</strong> Tox Info Suisse <a href="tel:145">145</a> · urgences <a href="tel:144">144</a>.</p></div></div></section>' +
+      '</main>' +
+      '<footer class="l-foot"><div class="l-wrap spread"><span>' + esc(C.siteName || 'Rythmo') + ' · Rythmo ' + esc(C.version) + '</span>' +
+      (C.privacyUrl ? '<a href="' + esc(C.privacyUrl) + '">Politique de confidentialité</a>' : '') + '</div></footer></div>';
+  }
+
   function authView(mode, invite, message) {
     const signup = C.openSignup;
     mode = mode || 'login';
-    let body = '<div class="auth"><div class="logo"><img src="' + esc(C.logo) + '" alt="Rythmo" width="175" height="48"></div>' +
-      '<h1 class="center" style="font-size:22px">Vos médicaments, à l\'heure.</h1>';
-    if (invite) body += '<div class="alert info" style="margin-top:12px"><strong>' + esc(invite) + ' vous invite comme proche aidant.</strong>Connectez-vous ou créez un compte pour accepter.</div>';
+    if (!document.getElementById('auth-box')) {
+      app.innerHTML = landingHtml();
+      app.querySelectorAll('[data-scroll]').forEach((a) => a.addEventListener('click', (e) => {
+        e.preventDefault();
+        document.getElementById('connexion').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const first = document.querySelector('#auth-box input');
+        if (first) setTimeout(() => first.focus({ preventScroll: true }), 400);
+      }));
+    }
+    const box = document.getElementById('auth-box');
+    let body = '';
+    if (invite) body += '<div class="alert info"><strong>' + esc(invite) + ' vous invite comme proche aidant.</strong>Connectez-vous ou créez un compte pour accepter.</div>';
     if (message) body += '<div class="alert ok" role="status" style="margin-top:12px">' + message + '</div>';
     if (mode !== 'lost' && signup) {
       body += '<div class="seg" role="group" aria-label="Choix"><button type="button" data-mode="login" aria-pressed="' + (mode === 'login') + '">Se connecter</button>' +
         '<button type="button" data-mode="register" aria-pressed="' + (mode === 'register') + '">Créer un compte</button></div>';
+    } else if (mode !== 'lost') {
+      body += '<h2 class="l-box-title">Se connecter</h2>';
     }
     if (mode === 'login') {
-      body += '<form class="stack" data-auth="login" style="margin-top:16px"><div class="field"><label for="al">E-mail</label><input id="al" name="login" type="text" autocomplete="username" inputmode="email" required></div>' +
+      body += '<form class="stack" data-auth="login"><div class="field"><label for="al">E-mail</label><input id="al" name="login" type="text" autocomplete="username" inputmode="email" required></div>' +
         '<div class="field"><label for="ap">Mot de passe</label><input id="ap" name="password" type="password" autocomplete="current-password" required></div>' +
         '<button class="btn block" type="submit">Se connecter</button><button type="button" class="link" data-mode="lost">Mot de passe oublié ?</button></form>';
     } else if (mode === 'register') {
@@ -887,16 +953,15 @@
         '<div class="field"><label for="re">E-mail</label><input id="re" name="email" type="email" autocomplete="email" required></div>' +
         '<label class="check"><input type="checkbox" name="consent" required> <span>J\'accepte que Rythmo enregistre mes médicaments et mes prises (données de santé) pour m\'envoyer des rappels. Je peux les télécharger ou les supprimer à tout moment.' +
         (C.privacyUrl ? ' <a href="' + esc(C.privacyUrl) + '" target="_blank" rel="noopener">Politique de confidentialité</a>' : '') + '</span></label>' +
-        '<button class="btn block" type="submit">Créer mon compte</button><p class="small muted">Vous recevrez un e-mail pour choisir votre mot de passe.</p></form>';
+        '<button class="btn block" type="submit">Créer mon compte</button><p class="small muted" style="margin:0">Vous recevrez un e-mail pour choisir votre mot de passe.</p></form>';
     } else {
-      body += '<h2>Mot de passe oublié</h2><form class="stack" data-auth="lost"><div class="field"><label for="le">E-mail</label><input id="le" name="email" type="email" autocomplete="email" required></div>' +
+      body += '<h2 class="l-box-title">Mot de passe oublié</h2><form class="stack" data-auth="lost"><div class="field"><label for="le">E-mail</label><input id="le" name="email" type="email" autocomplete="email" required></div>' +
         '<button class="btn block" type="submit">Recevoir un lien</button><button type="button" class="link" data-mode="login">Retour à la connexion</button></form>';
     }
-    body += '<p class="small muted center" style="margin-top:32px">Rythmo aide à suivre un traitement. Il ne remplace pas l\'avis d\'un médecin ou d\'un pharmacien.</p></div>';
-    app.innerHTML = body;
+    box.innerHTML = body;
 
-    app.querySelectorAll('[data-mode]').forEach((b) => b.addEventListener('click', () => authView(b.dataset.mode, invite)));
-    const f = app.querySelector('[data-auth]');
+    box.querySelectorAll('[data-mode]').forEach((b) => b.addEventListener('click', () => authView(b.dataset.mode, invite)));
+    const f = box.querySelector('[data-auth]');
     f.addEventListener('submit', async (e) => {
       e.preventDefault();
       const fd = new FormData(f);

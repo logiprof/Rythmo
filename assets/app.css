@@ -158,3 +158,65 @@ textarea { min-height: 80px; }
   .shell { padding: 0; max-width: none; }
   .card { border: 0; padding: 0; }
 }
+
+/* ---------- Page d'accueil (non connecté) ---------- */
+.landing { background: var(--bg); min-height: 100vh; }
+.l-wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+.l-top { position: sticky; top: 0; z-index: 10; background: rgba(246,247,249,0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top); }
+.l-top .l-wrap { min-height: 64px; }
+.l-top img { height: 36px; width: auto; display: block; }
+.l-hero { padding: 48px 0 56px; }
+.l-hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); grid-template-areas: 'intro auth' 'demo auth'; gap: 8px 56px; align-items: start; }
+.l-intro { grid-area: intro; }
+.l-auth { grid-area: auth; }
+.l-demo { grid-area: demo; }
+.l-kicker { margin: 0 0 12px; font-size: 14px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); }
+.l-hero h1 { font-size: clamp(34px, 4.6vw, 56px); line-height: 1.05; letter-spacing: -0.025em; margin: 0 0 20px; text-wrap: balance; }
+.l-lead { font-size: 19px; line-height: 1.55; color: var(--muted); margin: 0 0 24px; max-width: 34em; }
+.l-badges { list-style: none; padding: 0; margin: 0 0 32px; display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.l-badges li { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 15px; }
+.l-badges svg { width: 18px; height: 18px; color: var(--ok); }
+.l-demo { margin: 0; max-width: 460px; }
+.l-demo .card { box-shadow: 0 12px 32px rgba(15,23,42,0.08); }
+.l-demo .btn { pointer-events: none; }
+.l-demo figcaption { font-size: 13px; color: var(--muted); margin-top: 10px; }
+.l-auth { position: sticky; top: 88px; scroll-margin-top: 88px; }
+.l-auth .card { padding: 24px; box-shadow: 0 12px 32px rgba(15,23,42,0.08); }
+.l-auth .seg { margin: 0 0 20px; }
+.l-box-title { font-size: 20px; margin: 0 0 16px; }
+.l-section { padding: 56px 0; }
+.l-section h2 { font-size: clamp(24px, 3vw, 32px); letter-spacing: -0.015em; margin: 0 0 28px; }
+.l-alt { background: #fff; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.l-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.l-grid2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.l-feat { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+.l-feat h3 { font-size: 18px; margin: 12px 0 6px; }
+.l-feat p { margin: 0; color: var(--muted); }
+.l-ico { display: inline-flex; width: 44px; height: 44px; border-radius: 12px; align-items: center; justify-content: center; background: var(--accent-soft); color: var(--accent); }
+.l-ico svg { width: 24px; height: 24px; }
+.l-steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.l-steps h3 { font-size: 18px; margin: 14px 0 6px; }
+.l-steps p { margin: 0; color: var(--muted); }
+.l-num { display: inline-flex; width: 40px; height: 40px; border-radius: 50%; align-items: center; justify-content: center; background: var(--ink); color: #fff; font-weight: 700; }
+.l-list { margin: 8px 0 0; padding-left: 20px; color: var(--muted); }
+.l-list li { margin: 4px 0; }
+.l-list strong { color: var(--ink); }
+.l-safety { background: var(--warn-soft); border: 1px solid #F6D6A8; border-radius: var(--radius); padding: 24px 28px; }
+.l-safety h2 { font-size: 22px; margin: 0 0 8px; }
+.l-safety p { margin: 8px 0 0; color: #7C2D12; }
+.l-foot { border-top: 1px solid var(--line); padding: 24px 0 calc(24px + env(safe-area-inset-bottom)); font-size: 14px; color: var(--muted); }
+body:has(.landing) .toast { bottom: calc(24px + env(safe-area-inset-bottom)); }
+
+@media (max-width: 900px) {
+  .l-hero { padding: 28px 0 40px; }
+  .l-hero-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'intro' 'auth' 'demo'; gap: 28px; }
+  .l-badges { margin-bottom: 0; }
+  .l-auth { position: static; }
+  .l-grid, .l-steps { grid-template-columns: minmax(0, 1fr); }
+  .l-grid2 { grid-template-columns: minmax(0, 1fr); }
+  .l-section { padding: 40px 0; }
+  .l-lead { font-size: 17px; }
+}
+@media (min-width: 901px) and (max-width: 1080px) {
+  .l-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
