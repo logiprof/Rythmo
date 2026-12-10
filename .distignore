@@ -1,0 +1,11 @@
+.git
+.github
+.distignore
+.gitignore
+bin
+build
+tests
+notes.md
+rythmo.zip
+README.md
+CHANGELOG.md

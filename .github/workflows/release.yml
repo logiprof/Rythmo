@@ -1,0 +1,51 @@
+name: Publier une version
+
+# Se déclenche quand un tag « vX.Y.Z » est poussé (voir bin/release.sh).
+# Construit rythmo.zip et crée la release GitHub : les sites WordPress la voient alors comme mise à jour.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Vérifier que la version correspond au tag
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          HEADER=$(grep -m1 -E '^\s*\*\s*Version:' rythmo.php | sed -E 's/.*Version:[[:space:]]*//' | tr -d '[:space:]')
+          CONST=$(grep -m1 "'RYTHMO_VERSION'" rythmo.php | sed -E "s/.*'RYTHMO_VERSION', '([^']+)'.*/\1/")
+          echo "tag=$TAG en-tête=$HEADER constante=$CONST"
+          if [ "$TAG" != "$HEADER" ] || [ "$TAG" != "$CONST" ]; then
+            echo "::error::La version de rythmo.php ($HEADER / $CONST) ne correspond pas au tag ($TAG)."
+            exit 1
+          fi
+
+      - name: Vérifier la syntaxe PHP
+        run: find . -name '*.php' -not -path './tests/*' -print0 | xargs -0 -n1 php -l
+
+      - name: Construire rythmo.zip
+        run: |
+          mkdir -p build/rythmo
+          rsync -a --exclude-from=.distignore ./ build/rythmo/
+          (cd build && zip -qr ../rythmo.zip rythmo)
+          unzip -l rythmo.zip | tail -n 3
+
+      - name: Extraire les notes de version
+        run: |
+          awk -v v="${GITHUB_REF_NAME#v}" '
+            $0 ~ "^## " { if (found) exit; if (index($0, v)) { found=1; next } }
+            found { print }
+          ' CHANGELOG.md > notes.md
+          [ -s notes.md ] || echo "Version ${GITHUB_REF_NAME}" > notes.md
+          cat notes.md
+
+      - name: Créer la release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" rythmo.zip --title "Rythmo ${GITHUB_REF_NAME}" --notes-file notes.md
